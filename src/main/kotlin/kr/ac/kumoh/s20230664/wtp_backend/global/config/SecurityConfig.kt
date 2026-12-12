@@ -59,7 +59,7 @@ class SecurityConfig(
     fun jwtAuthenticationConverter(): JwtAuthenticationConverter {
         return JwtAuthenticationConverter().apply {
             setJwtGrantedAuthoritiesConverter { jwt ->
-                val appMetadata = jwt.getClaim>("app_metadata")
+                val appMetadata = jwt.getClaimAsMap("app_metadata")
                 val role = appMetadata?.get("role")?.toString()?.uppercase()
 
                 if (role == "ADMIN") {
