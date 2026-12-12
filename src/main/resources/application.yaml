@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: wtp-backend
+  profiles:
+    active: supabase
+
+springdoc:
+  paths-to-exclude: /scalar/**
+
+scalar:
+  enabled: true
+  url: /v3/api-docs
+
+cors:
+  origin: http://localhost:5173
