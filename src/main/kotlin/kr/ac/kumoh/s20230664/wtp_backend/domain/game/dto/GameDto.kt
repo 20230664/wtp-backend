@@ -21,13 +21,17 @@ data class CreateGameRequest(
     val genre: String,
 
     @field:Schema(description = "게임 설명", example = "프롬 소프트웨어의 오픈월드 다크 판타지 액션 RPG")
-    val description: String = ""
+    val description: String = "",
+
+    @field:Schema(description = "게임 대표 이미지 URL", example = "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg")
+    val imageUrl: String = ""
 ) {
     fun toEntity() = Game(
         title = title,
         platform = platform,
         genre = genre,
-        description = description
+        description = description,
+        imageUrl = imageUrl
     )
 }
 
@@ -46,7 +50,10 @@ data class UpdateGameRequest(
     val genre: String,
 
     @field:Schema(example = "본편 및 황금 나무의 그림자 확장팩 포함")
-    val description: String = ""
+    val description: String = "",
+
+    @field:Schema(description = "게임 대표 이미지 URL", example = "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg")
+    val imageUrl: String = ""
 )
 
 @Schema(description = "공용 게임 응답")
@@ -56,7 +63,8 @@ data class GameResponse(
     val title: String,
     val platform: String,
     val genre: String,
-    val description: String
+    val description: String,
+    val imageUrl: String
 ) {
     companion object {
         fun from(game: Game) = GameResponse(
@@ -65,7 +73,8 @@ data class GameResponse(
             title = game.title,
             platform = game.platform,
             genre = game.genre,
-            description = game.description
+            description = game.description,
+            imageUrl = game.imageUrl
         )
     }
 }

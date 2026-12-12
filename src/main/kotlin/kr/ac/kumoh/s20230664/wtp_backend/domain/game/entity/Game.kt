@@ -10,13 +10,24 @@ import java.util.*
 @Entity
 @Table(name = "games")
 class Game(
-    @Id
-    val id: UUID = UUID.randomUUID(),
-    val createdAt: OffsetDateTime = OffsetDateTime.now(),
+    @Column(nullable = false)
     var title: String,
+
+    @Column(nullable = false)
     var platform: String,
+
+    @Column(nullable = false)
     var genre: String,
 
-    @Column(columnDefinition = "TEXT")
-    var description: String = ""
+    @Column(nullable = false, columnDefinition = "TEXT")
+    var description: String = "",
+
+    @Column(name = "image_url", nullable = false, columnDefinition = "TEXT")
+    var imageUrl: String = "",
+
+    @Id
+    val id: UUID = UUID.randomUUID(),
+
+    @Column(name = "created_at", nullable = false, updatable = false)
+    val createdAt: OffsetDateTime = OffsetDateTime.now()
 )

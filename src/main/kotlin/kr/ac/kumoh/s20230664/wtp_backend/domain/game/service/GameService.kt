@@ -37,6 +37,7 @@ class GameService(
         existing.platform = request.platform
         existing.genre = request.genre
         existing.description = request.description
+        existing.imageUrl = request.imageUrl
 
         return GameResponse.from(gameRepository.save(existing))
     }
