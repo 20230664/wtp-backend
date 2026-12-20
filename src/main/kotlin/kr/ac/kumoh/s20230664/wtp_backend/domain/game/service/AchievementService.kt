@@ -33,6 +33,13 @@ class AchievementService(
         return achievementRepository.findAllByGameId(gameId).map(AchievementResponse::from)
     }
 
+    @Transactional
+    fun deleteAchievement(id: UUID) {
+        if (!achievementRepository.deleteById(id)) {
+            throw NoSuchElementException("삭제할 공용 업적을 찾을 수 없습니다: $id")
+        }
+    }
+
     // ================= 개인 업적 기록 (UserAchievement - SongService 역할) =================
 
     @Transactional

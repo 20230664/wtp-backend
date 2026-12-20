@@ -36,6 +36,15 @@ class AchievementController(
     ): ResponseEntity<List<AchievementResponse>> =
         ResponseEntity.ok(achievementService.getAchievementsByGame(gameId))
 
+    @Operation(summary = "공용 업적 삭제 (관리자 전용)")
+    @DeleteMapping("/achievements/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    fun deleteAchievement(
+        @PathVariable id: UUID
+    ) {
+        achievementService.deleteAchievement(id)
+    }
+
     // ================= 개인 업적 기록 (SongController 역할) =================
 
     @Operation(summary = "내 업적 기록 등록 (달성 상태 및 공략 메모)")

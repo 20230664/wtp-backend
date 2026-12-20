@@ -2,7 +2,7 @@ spring:
   application:
     name: wtp-backend
   profiles:
-    active: supabase
+    active: supabase #supabse, memory, h2, postgresql
 
 springdoc:
   paths-to-exclude: /scalar/**
